@@ -1236,6 +1236,64 @@
       },
       "facebookError": null,
       "dir": "posts/20261127-fr-story-deal"
+    },
+    {
+      "kind": "palmares",
+      "id": "pal-beond-cdg-mle-2026-08",
+      "live": false,
+      "from": "CDG",
+      "to": "MLE",
+      "city": {
+        "fr": "Maldives",
+        "en": "Maldives"
+      },
+      "cityCode": "MLE",
+      "price": 3198,
+      "was": 4982,
+      "discount": 36,
+      "carrier": "Beond",
+      "aircraft": "A319",
+      "stops": {
+        "fr": "direct",
+        "en": "nonstop"
+      },
+      "seat": {
+        "fr": "Avion 100 % Business : lit entièrement à plat sur tout le vol.",
+        "en": "All-Business aircraft: fully flat bed for the whole flight."
+      },
+      "seatKind": "flat",
+      "dep": "2027-02-07",
+      "ret": "2027-02-20",
+      "foundAt": "2026-08-21",
+      "photo": "https://www.aeryndo.co/api/photo?city=MLE&portrait=1",
+      "kicker": {
+        "fr": "Déniché le 21 août 2026",
+        "en": "Found on 21 Aug 2026"
+      },
+      "savings": 1784,
+      "livedDays": null,
+      "rotation": true,
+      "slot": "reel",
+      "market": "fr",
+      "date": "2026-11-29",
+      "contentId": "pal-beond-cdg-mle-2026-08",
+      "at": "2026-11-29T09:32:55.644Z",
+      "igId": "18079040243479761",
+      "permalink": "https://www.instagram.com/reel/DgUg-7nR3ze/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": {
+        "id": "original",
+        "title": "Aeryndo — Business au prix juste",
+        "artist": "Aeryndo"
+      },
+      "audioError": null,
+      "facebook": {
+        "id": "1806575660629310",
+        "url": "https://www.facebook.com/1434827046378856/videos/1806575660629310"
+      },
+      "facebookError": null,
+      "dir": "posts/20261129-fr-reel"
     }
   ],
   "runs": [
