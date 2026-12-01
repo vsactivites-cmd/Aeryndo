@@ -1644,6 +1644,60 @@
       },
       "facebookError": null,
       "dir": "posts/20261201-fr-story-refuses"
+    },
+    {
+      "kind": "palmares",
+      "id": "pal-lacompagnie-ory-ewr-2026-08",
+      "live": false,
+      "from": "ORY",
+      "to": "EWR",
+      "city": {
+        "fr": "New York",
+        "en": "New York"
+      },
+      "cityCode": "NYC",
+      "price": 2012,
+      "was": 2422,
+      "discount": 17,
+      "carrier": "La Compagnie",
+      "aircraft": "A321neo",
+      "stops": {
+        "fr": "direct",
+        "en": "nonstop"
+      },
+      "seat": {
+        "fr": "Lit entièrement à plat, cabine 100 % Business (A321neo).",
+        "en": "Fully flat bed, all-Business cabin (A321neo)."
+      },
+      "seatKind": "flat",
+      "dep": "2026-09-25",
+      "ret": "2026-10-11",
+      "foundAt": "2026-08-21",
+      "photo": "https://www.aeryndo.co/api/photo?city=NYC&portrait=1",
+      "kicker": {
+        "fr": "Déniché le 21 août 2026",
+        "en": "Found on 21 Aug 2026"
+      },
+      "savings": 410,
+      "livedDays": null,
+      "rotation": true,
+      "slot": "deal",
+      "market": "fr",
+      "date": "2026-12-01",
+      "contentId": "pal-lacompagnie-ory-ewr-2026-08",
+      "at": "2026-12-01T13:22:28.029Z",
+      "igId": "17980606130932388",
+      "permalink": "https://www.instagram.com/p/DgaE1shEdNy/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1434827046378856_122116632411537253",
+        "url": "https://www.facebook.com/1434827046378856_122116632411537253"
+      },
+      "facebookError": null,
+      "dir": "posts/20261201-fr-deal"
     }
   ],
   "runs": [
