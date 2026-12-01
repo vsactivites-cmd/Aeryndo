@@ -1348,6 +1348,24 @@
       },
       "facebookError": null,
       "dir": "posts/20261129-fr-story-reel"
+    },
+    {
+      "kind": "email",
+      "slot": "digest",
+      "market": "fr",
+      "date": "2026-12-01",
+      "contentId": "digest-2026-12-01",
+      "at": "2026-12-01T12:40:31.725Z",
+      "dry": false,
+      "stats": {
+        "ok": true,
+        "at": "2026-12-01T12:40:31.122Z",
+        "recipients": 2,
+        "deals": 12,
+        "sent": 2,
+        "failed": 0,
+        "dry": false
+      }
     }
   ],
   "runs": [
