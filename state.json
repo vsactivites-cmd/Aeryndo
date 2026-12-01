@@ -1366,6 +1366,145 @@
         "failed": 0,
         "dry": false
       }
+    },
+    {
+      "kind": "refuses",
+      "id": "refuses-2026-12-01",
+      "items": [
+        {
+          "from": "BJS",
+          "to": "HKT",
+          "src": null,
+          "raw": "prix en direct 1309 € vs 562 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 562 €, en réalité 1 309 € à l’écran de paiement",
+            "en": "Advertised €562, actually €1,309 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-01T04:31:10.841Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Phuket",
+            "en": "Phuket"
+          },
+          "cityFrom": {
+            "fr": "Pékin",
+            "en": "Beijing"
+          }
+        },
+        {
+          "from": "SHA",
+          "to": "HKT",
+          "src": null,
+          "raw": "cabine mixte (un tronçon hors Business)",
+          "reason": {
+            "fr": "Un tronçon hors Business",
+            "en": "One leg not in Business",
+            "kind": "cabine"
+          },
+          "at": "2026-12-01T04:01:18.464Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Phuket",
+            "en": "Phuket"
+          },
+          "cityFrom": {
+            "fr": "Shanghaï",
+            "en": "Shanghai"
+          }
+        },
+        {
+          "from": "SHA",
+          "to": "CMB",
+          "src": null,
+          "raw": "long-courrier sans lit à plat (TFU → CMB en 32N : siège inclinable, pas un lit.)",
+          "reason": {
+            "fr": "Fauteuil inclinable sur le long-courrier, pas un lit",
+            "en": "Recliner on the long haul, not a bed",
+            "kind": "siège"
+          },
+          "at": "2026-12-01T04:01:18.464Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Colombo",
+            "en": "Colombo"
+          },
+          "cityFrom": {
+            "fr": "Shanghaï",
+            "en": "Shanghai"
+          }
+        },
+        {
+          "from": "SEL",
+          "to": "SGN",
+          "src": null,
+          "raw": "long-courrier sans lit à plat (PVG → SGN en 321 : siège inclinable, pas un lit.)",
+          "reason": {
+            "fr": "Fauteuil inclinable sur le long-courrier, pas un lit",
+            "en": "Recliner on the long haul, not a bed",
+            "kind": "siège"
+          },
+          "at": "2026-12-01T03:30:59.235Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Hô Chi Minh-Ville",
+            "en": "Ho Chi Minh City"
+          },
+          "cityFrom": {
+            "fr": "Séoul",
+            "en": "Seoul"
+          }
+        },
+        {
+          "from": "WAW",
+          "to": "PRC",
+          "src": "Travel-Dealz.de",
+          "raw": "cabine mixte (un tronçon hors Business)",
+          "reason": {
+            "fr": "Un tronçon hors Business",
+            "en": "One leg not in Business",
+            "kind": "cabine"
+          },
+          "at": "2026-12-01T03:01:29.699Z",
+          "kind": "veille",
+          "cityTo": {
+            "fr": "Prescott",
+            "en": "Prescott"
+          },
+          "cityFrom": {
+            "fr": "Varsovie",
+            "en": "Warsaw"
+          }
+        }
+      ],
+      "total": 40,
+      "photo": "https://www.aeryndo.co/api/photo?portrait=1&city=HKT",
+      "cityCode": "HKT",
+      "city": {
+        "fr": "Phuket",
+        "en": "Phuket"
+      },
+      "kicker": {
+        "fr": "Refusés cette semaine",
+        "en": "Refused this week"
+      },
+      "slot": "refuses",
+      "market": "fr",
+      "date": "2026-12-01",
+      "contentId": "refuses-2026-12-01",
+      "at": "2026-12-01T13:17:10.752Z",
+      "igId": "18150118045602693",
+      "permalink": "https://www.instagram.com/p/DgaEPAdoCvt/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1434827046378856_122116629657537253",
+        "url": "https://www.facebook.com/1434827046378856_122116629657537253"
+      },
+      "facebookError": null,
+      "dir": "posts/20261201-fr-refuses"
     }
   ],
   "runs": [
