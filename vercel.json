@@ -29,7 +29,8 @@
       "maxDuration": 20
     },
     "api/igtrigger.js": {
-      "maxDuration": 15
+      "maxDuration": 15,
+      "includeFiles": "instagram/content/markets.json"
     },
     "api/journal.js": {
       "maxDuration": 10,
@@ -74,4 +75,4 @@
       "destination": "/api/journal?lang=:lang&id=:id"
     }
   ]
-}
+}\n

@@ -8,8 +8,27 @@
 // GitHub de lancer le workflow immédiatement avec le créneau forcé (run.js ignore alors l'heure).
 // Variable Vercel requise : GITHUB_TOKEN (jeton à granularité fine, dépôt Aeryndo, Actions : lecture/écriture).
 // Jamais deux posts le même jour pour un même créneau : run.js vérifie state.json.
+// Garde-fou (1er déc. 2026) : un appel HORS de la fenêtre du créneau (jour + heure locale ± 40 min, comme le filet
+// GitHub) ne lance rien et répond 200 « hors fenêtre ». Raison : le bouton « Effectuer des tests » de cron-job.org
+// appelle réellement l'adresse — le 1er déc., cinq tests ont publié cinq contenus en dix minutes. Un test est
+// désormais inoffensif ; `&force=1` passe outre (rattrapages manuels, à n'utiliser qu'en connaissance de cause).
 // ============================================================
 const D = require("./_data.js");
+let MARKETS = [];
+try { MARKETS = require("../instagram/content/markets.json"); } catch (e) { console.error("igtrigger : markets.json introuvable, garde-fou désactivé —", e.message); }
+
+// Le créneau est-il dû maintenant pour ce marché ? → { due, label }
+function window(marketId, slotId, date) {
+  if (!MARKETS.length) return { due: true, label: "sans garde-fou" }; // fichier absent du bundle : on laisse passer (comportement d'avant)
+  const m = MARKETS.find(x => x.id === marketId); if (!m) return { due: false, label: "marché inconnu" };
+  const s = (m.slots || []).find(x => x.id === slotId); if (!s) return { due: false, label: "créneau inconnu" };
+  const f = new Intl.DateTimeFormat("en-GB", { timeZone: m.tz, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+  const p = {}; for (const x of f.formatToParts(date || new Date())) p[x.type] = x.value;
+  const days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const now = (Number(p.hour) % 24) * 60 + Number(p.minute), want = s.hour * 60 + s.minute;
+  const label = `${["dim", "lun", "mar", "mer", "jeu", "ven", "sam"][s.day]} ${String(s.hour).padStart(2, "0")}h${String(s.minute).padStart(2, "0")} (${m.tz})`;
+  return { due: days[p.weekday] === s.day && Math.abs(now - want) <= 40, label };
+}
 
 const REPO = process.env.GITHUB_REPO || "vsactivites-cmd/Aeryndo";
 const SLOTS = new Set(["piege", "refuses", "deal", "reel", "story-piege", "story-refuses", "story-deal", "story-reel", "digest"]);
@@ -21,6 +40,8 @@ module.exports = async (req, res) => {
   const slot = String(q.slot || "").trim();
   if (!SLOTS.has(slot)) return D.sendJson(res, 400, { ok: false, error: "slot inconnu", slots: [...SLOTS] });
   const market = String(q.market || "fr").replace(/[^a-z0-9_-]/gi, "").slice(0, 12) || "fr";
+  const w = window(market, slot);
+  if (!w.due && q.force !== "1") return D.sendJson(res, 200, { ok: true, launched: false, slot, market, at: new Date().toISOString(), note: "hors fenêtre (" + w.label + ") : rien lancé — un test depuis cron-job.org est sans effet ; ajouter &force=1 pour forcer" });
   const token = (process.env.GITHUB_TOKEN || "").trim();
   if (!token) return D.sendJson(res, 500, { ok: false, error: "GITHUB_TOKEN manquant dans Vercel" });
   try {
@@ -29,7 +50,7 @@ module.exports = async (req, res) => {
       headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "AeryndoBot/1.0", "Content-Type": "application/json" },
       body: JSON.stringify({ ref: "main", inputs: { slot, market, dry: q.dry === "1" ? "1" : q.dry === "0" ? "0" : "" } })
     });
-    if (r.status === 204) return D.sendJson(res, 200, { ok: true, slot, market, at: new Date().toISOString(), note: "workflow lancé ; voir github.com/" + REPO + "/actions" });
+    if (r.status === 204) return D.sendJson(res, 200, { ok: true, launched: true, slot, market, at: new Date().toISOString(), note: "workflow lancé ; voir github.com/" + REPO + "/actions" });
     const txt = await r.text();
     return D.sendJson(res, 502, { ok: false, error: "GitHub " + r.status + " " + txt.slice(0, 300) });
   } catch (e) {
