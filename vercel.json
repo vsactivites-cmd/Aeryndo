@@ -75,4 +75,4 @@
       "destination": "/api/journal?lang=:lang&id=:id"
     }
   ]
-}\n
+}
