@@ -31,7 +31,17 @@ const M = require("./_mail.js");
 
 const ROUTES_PER_RUN = Number(process.env.SCAN_ROUTES_PER_RUN || 40);
 const DAILY_CAP = Number(process.env.VERIFY_DAILY_CAP || process.env.AMADEUS_DAILY_CAP || V.DEFAULT_DAILY_CAP); // appels de vérification / jour (SerpApi Starter : 1 000/mois → 32/jour)
-const EXPLORE_ORIGINS = ["PAR", "NCE", "LYS", "LON", "AMS", "BRU", "FRA", "MUC", "ZRH", "GVA", "MIL", "ROM", "MAD", "BCN", "LIS", "CPH", "STO", "DUB", "VIE", "IST"];
+// ---------- Chasse France (2 déc. 2026, décision de Valentyna : « la France d'abord, on élargira plus tard ») ----------
+// Constat de l'audit du 2 déc. : 12 deals vivants, 0 au départ de France ; le robot Instagram (départs PAR/NCE/LYS/
+// MRS/BRU/GVA) se rabattait sur le palmarès. Avec 32 vérifications/jour, 20 villes de départ diluaient tout.
+// PRIORITY_ORIGINS passe EN TÊTE partout : panier (seules ces origines sont relues), annonces des sites de deals
+// (vérifiées d'abord), exploration (uniquement ces origines), ordre de vérification des candidats. Pour élargir :
+// changer la variable Vercel PRIORITY_ORIGINS (liste de codes, "" = comportement d'avant, toute l'Europe).
+const PRIORITY_ORIGINS = ("PRIORITY_ORIGINS" in process.env ? process.env.PRIORITY_ORIGINS : "PAR,NCE,LYS,MRS,GVA,BRU,MIL")
+  .split(",").map(x => x.trim().toUpperCase()).filter(Boolean);
+const FRANCE_FIRST = PRIORITY_ORIGINS.length > 0;
+const isPriority = code => !FRANCE_FIRST || PRIORITY_ORIGINS.includes(code);
+const EXPLORE_ORIGINS = FRANCE_FIRST ? PRIORITY_ORIGINS : ["PAR", "NCE", "LYS", "LON", "AMS", "BRU", "FRA", "MUC", "ZRH", "GVA", "MIL", "ROM", "MAD", "BCN", "LIS", "CPH", "STO", "DUB", "VIE", "IST"];
 const EXPLORE_MARKETS = (process.env.EXPLORE_MARKETS || "fr,de,gb,es,it,tr,ae").split(",").map(x => x.trim()).filter(Boolean);
 const VEILLE_PER_RUN = Number(process.env.VEILLE_PER_RUN || 2);   // annonces des sites de deals vérifiées par passage (prioritaires)
 const VERIFY_PER_RUN = Number(process.env.VERIFY_PER_RUN || process.env.AMADEUS_PER_RUN || (V.NAME === "google" ? 2 : 4)); // nouveaux candidats vérifiés par passage
@@ -167,12 +177,17 @@ module.exports = async (req, res) => {
       const shownIds = new Set(deals.map(d => d.id));
       const vlog = { sources: veille.sources, promos: promos.sources, candidates: veille.candidates.length + promos.candidates.length, tried: 0, verified: 0, rejected: [] };
       const queue = [];
-      for (const c of veille.candidates.concat(promos.candidates)) for (const o of c.origins.slice(0, c.generic ? 3 : 1)) {
-        const id = o + "-" + c.to, key = id + "|" + c.price;
-        if (o === c.to || shownIds.has(id) || (done[key] && done[key] > Date.now())) continue;
-        queue.push({ id, key, from: o, to: c.to, announced: c.price, c });
+      for (const c of veille.candidates.concat(promos.candidates)) {
+        // annonce « depuis l'Europe » : on l'essaie depuis les départs prioritaires, pas depuis les hubs génériques
+        const origins = c.generic && FRANCE_FIRST ? PRIORITY_ORIGINS.slice(0, 3) : c.origins.slice(0, c.generic ? 3 : 1);
+        for (const o of origins) {
+          const id = o + "-" + c.to, key = id + "|" + c.price;
+          if (o === c.to || shownIds.has(id) || (done[key] && done[key] > Date.now())) continue;
+          queue.push({ id, key, from: o, to: c.to, announced: c.price, c });
+        }
       }
-      queue.sort((a, b) => a.announced - b.announced);
+      // départs prioritaires d'abord, puis du moins cher au plus cher
+      queue.sort((a, b) => (isPriority(b.from) - isPriority(a.from)) || (a.announced - b.announced));
       for (const v of queue) {
         if (vlog.tried >= VEILLE_PER_RUN || !canVerifyNew()) break;
         // dates : cache TP sur la route (dans la période si connue), sinon période annoncée, sinon +45 j
@@ -209,7 +224,7 @@ module.exports = async (req, res) => {
     } catch (e) { log.errors.push("veille: " + (e && e.message || e)); }
 
     // ---------- 3. découverte (round-robin mondial) ----------
-    const basket = C.basket();
+    const basket = FRANCE_FIRST ? C.basket().filter(r => isPriority(r[0])) : C.basket();
     const diag = q.diag === "1";
     const cursor = diag && q.cursor ? Number(q.cursor) % basket.length : (Number(await S.get("scan:cursor")) || 0);
     const perRun = diag && q.n ? Math.min(150, Number(q.n) || ROUTES_PER_RUN) : ROUTES_PER_RUN;
@@ -272,7 +287,7 @@ module.exports = async (req, res) => {
     const cooled = (await S.get("scan:cooldown")) || {};
     for (const k of Object.keys(cooled)) if (cooled[k] < Date.now()) delete cooled[k];
     candidates = candidates.filter(c => !shown.has(c.from + "-" + c.to) && !(cooled[c.from + "-" + c.to] > Date.now()));
-    candidates.sort((a, b) => b.score - a.score);
+    candidates.sort((a, b) => (isPriority(b.from) - isPriority(a.from)) || (b.score - a.score));
     log.candidates = candidates.length;
     // les candidats du jour restent consultables (diagnostic), même non vérifiés
     await S.set("scan:candidates", { at: nowISO(), list: candidates.slice(0, 30) }, 6 * 3600);
@@ -328,7 +343,7 @@ module.exports = async (req, res) => {
       }
     } catch (e) { log.errors.push("refused: " + (e.message || e)); }
 
-    return D.sendJson(res, 200, { ok: true, ms: Date.now() - started, deals: deals.length, basket: basket.length, cursor, verifier: { name: V.NAME, enabled: V.ENABLED, usedToday: used, usedNew, cap: DAILY_CAP, newCap: NEW_DAILY_CAP }, store: S.PERSISTENT ? "upstash" : "mémoire", log });
+    return D.sendJson(res, 200, { ok: true, ms: Date.now() - started, deals: deals.length, basket: basket.length, cursor, verifier: { name: V.NAME, enabled: V.ENABLED, usedToday: used, usedNew, cap: DAILY_CAP, newCap: NEW_DAILY_CAP }, priorityOrigins: FRANCE_FIRST ? PRIORITY_ORIGINS : null, store: S.PERSISTENT ? "upstash" : "mémoire", log });
   } catch (e) {
     return D.sendJson(res, 500, { ok: false, error: String(e && e.message || e), log });
   } finally {

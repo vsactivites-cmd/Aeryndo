@@ -21,7 +21,7 @@ const MIN_SAMPLES = 10;      // échantillons pour qu'une médiane vaille quelqu
 // Origines : hubs où naissent les tarifs erreur et les promotions ; destinations :
 // les grandes routes business. Le balayage tourne en round-robin (voir scan.js).
 const ORIGINS = [
-  "PAR", "NCE", "LYS", "LON", "MAN", "DUB", "AMS", "BRU", "LUX", "FRA", "MUC", "BER", "DUS", "ZRH", "GVA", "VIE",
+  "PAR", "NCE", "LYS", "MRS", "LON", "MAN", "DUB", "AMS", "BRU", "LUX", "FRA", "MUC", "BER", "DUS", "ZRH", "GVA", "VIE",
   "MIL", "ROM", "MAD", "BCN", "LIS", "CPH", "STO", "OSL", "HEL", "WAW", "PRG", "BUD", "ATH", "IST",
   "NYC", "BOS", "WAS", "CHI", "MIA", "LAX", "SFO", "YTO", "YUL", "MEX", "SAO", "RIO", "BUE",
   "DXB", "DOH", "AUH", "CAI", "JNB", "CPT", "NBO", "ADD",

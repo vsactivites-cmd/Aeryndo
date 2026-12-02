@@ -3,7 +3,7 @@
     "id": "fr",
     "name": "France",
     "tz": "Europe/Paris",
-    "origins": ["PAR", "NCE", "LYS", "MRS", "BRU", "GVA"],
+    "origins": ["PAR", "NCE", "LYS", "MRS", "BRU", "GVA", "MIL"],
     "capital": "PAR",
     "langs": ["fr", "en"],
     "igUserId": "17841440565507238",
