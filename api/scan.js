@@ -28,6 +28,7 @@ const P = require("./_palmares.js");
 const S = require("./_store.js");
 const radar = require("./radar.js");
 const M = require("./_mail.js");
+const TG = require("./_telegram.js"); // canal Telegram @aeryndo : nouveau deal → message immédiat ; deal parti → « parti après N jours »
 
 const ROUTES_PER_RUN = Number(process.env.SCAN_ROUTES_PER_RUN || 40);
 const DAILY_CAP = Number(process.env.VERIFY_DAILY_CAP || process.env.AMADEUS_DAILY_CAP || V.DEFAULT_DAILY_CAP); // appels de vérification / jour (SerpApi Starter : 1 000/mois → 32/jour)
@@ -125,7 +126,20 @@ module.exports = async (req, res) => {
     const soon = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
     // ménage : départ passé ou trop proche (le site cache déjà les départs à moins de 3 jours : inutile de les re-payer)
     // v9 : tout deal qui quitte le site entre au palmarès automatique (« trouvé à X le …, parti en N jours »)
-    const retire = async (d, reason) => { try { await P.archive(d, reason); log.archived = (log.archived || 0) + 1; } catch (e) { log.errors.push("palmarès: " + (e && e.message || e)); } };
+    const retire = async (d, reason) => {
+      try { await P.archive(d, reason); log.archived = (log.archived || 0) + 1; } catch (e) { log.errors.push("palmarès: " + (e && e.message || e)); }
+      // Telegram : un deal annoncé dans le canal et qui a vécu au moins 6 h → « parti » (jamais pour un départ imminent)
+      if (TG.ENABLED && d.telegram && !/imminent/.test(reason) && Date.now() - Date.parse(d.foundAt || 0) > 6 * 3600 * 1000 && Date.now() < deadline - 10000) {
+        const t = await TG.announceGone(d, reason); if (!t.ok) log.errors.push("telegram: " + (t.error || t.skipped));
+      }
+    };
+    // Telegram : chaque nouveau deal vérifié est annoncé dans le canal (si le jeton est en place) ; le deal garde la trace
+    const announce = async deal => {
+      if (!TG.ENABLED || Date.now() > deadline - 12000) return;
+      const t = await TG.announceDeal(deal);
+      if (t.ok) deal.telegram = { id: t.id, at: nowISO() }; else log.errors.push("telegram: " + (t.error || t.skipped));
+      log.telegram = (log.telegram || 0) + (t.ok ? 1 : 0);
+    };
     for (const d of deals) if (!(d.dep > soon)) await retire(d, "départ imminent");
     deals = deals.filter(d => d.dep > soon);
     const NEW_DAILY_CAP = newDailyCap(deals.length); // réserve = un re-contrôle par deal affiché (5 au plus)
@@ -215,6 +229,7 @@ module.exports = async (req, res) => {
           foundAt: nowISO(), price: r.price, cachePrice: v.announced, verifiedAt: nowISO(), prevPrice: null, changedAt: null
         }, verdict.fields);
         deals.push(deal); shownIds.add(v.id); await pushHistory(v.id, r.price);
+        await announce(deal);
         await S.set("deals:list", deals, 7 * 24 * 3600);
         vlog.verified += 1; log.verified += 1; done[v.key] = Date.now() + 7 * 24 * 3600 * 1000;
       }
@@ -314,6 +329,7 @@ module.exports = async (req, res) => {
       }, verdict.fields);
       deals.push(deal);
       await pushHistory(id, r.price);
+      await announce(deal);
       await S.set("deals:list", deals, 7 * 24 * 3600);
       log.verified += 1;
     }
