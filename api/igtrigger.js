@@ -31,7 +31,11 @@ function window(marketId, slotId, date) {
 }
 
 const REPO = process.env.GITHUB_REPO || "vsactivites-cmd/Aeryndo";
-const SLOTS = new Set(["piege", "refuses", "deal", "reel", "story-piege", "story-refuses", "story-deal", "story-reel", "digest"]);
+const SLOTS = new Set(["piege", "refuses", "deal", "reel", "story-piege", "story-refuses", "story-deal", "story-reel", "digest", "auto"]);
+// « auto » = filet de sécurité (1er déc. 2026) : lance le robot sans créneau forcé ; run.js publie alors ce qui est dû
+// dans la fenêtre courante et rien d'autre (jamais deux fois le même créneau le même jour). Appelé toutes les heures
+// à :00 par cron-job.org, il remplace le cron GitHub, qui ne tourne pas quand il faut (aucune exécution entre 15h30 et
+// 20h le 1er déc. : le piège de 18h30 n'a pas été rattrapé).
 
 module.exports = async (req, res) => {
   const q = req.query || {};
@@ -40,7 +44,7 @@ module.exports = async (req, res) => {
   const slot = String(q.slot || "").trim();
   if (!SLOTS.has(slot)) return D.sendJson(res, 400, { ok: false, error: "slot inconnu", slots: [...SLOTS] });
   const market = String(q.market || "fr").replace(/[^a-z0-9_-]/gi, "").slice(0, 12) || "fr";
-  const w = window(market, slot);
+  const w = slot === "auto" ? { due: true, label: "auto" } : window(market, slot);
   if (!w.due && q.force !== "1") return D.sendJson(res, 200, { ok: true, launched: false, slot, market, at: new Date().toISOString(), note: "hors fenêtre (" + w.label + ") : rien lancé — un test depuis cron-job.org est sans effet ; ajouter &force=1 pour forcer" });
   const token = (process.env.GITHUB_TOKEN || "").trim();
   if (!token) return D.sendJson(res, 500, { ok: false, error: "GITHUB_TOKEN manquant dans Vercel" });
@@ -48,7 +52,7 @@ module.exports = async (req, res) => {
     const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/instagram.yml/dispatches`, {
       method: "POST",
       headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "AeryndoBot/1.0", "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: "main", inputs: { slot, market, dry: q.dry === "1" ? "1" : q.dry === "0" ? "0" : "" } })
+      body: JSON.stringify({ ref: "main", inputs: { slot: slot === "auto" ? "" : slot, market, dry: q.dry === "1" ? "1" : q.dry === "0" ? "0" : "" } })
     });
     if (r.status === 204) return D.sendJson(res, 200, { ok: true, launched: true, slot, market, at: new Date().toISOString(), note: "workflow lancé ; voir github.com/" + REPO + "/actions" });
     const txt = await r.text();
