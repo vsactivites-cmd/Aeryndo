@@ -1856,6 +1856,145 @@
       },
       "facebookError": null,
       "dir": "posts/20261201-fr-piege"
+    },
+    {
+      "kind": "refuses",
+      "id": "refuses-2026-12-03",
+      "items": [
+        {
+          "from": "PAR",
+          "to": "SEL",
+          "src": "Travel-Dealz.de",
+          "raw": "prix en direct 2199 € vs 1597 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 1 597 €, en réalité 2 199 € à l’écran de paiement",
+            "en": "Advertised €1,597, actually €2,199 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-03T06:31:10.402Z",
+          "kind": "veille",
+          "cityTo": {
+            "fr": "Séoul",
+            "en": "Seoul"
+          },
+          "cityFrom": {
+            "fr": "Paris",
+            "en": "Paris"
+          }
+        },
+        {
+          "from": "NCE",
+          "to": "SEL",
+          "src": "Travel-Dealz.de",
+          "raw": "prix en direct 3267 € vs 1597 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 1 597 €, en réalité 3 267 € à l’écran de paiement",
+            "en": "Advertised €1,597, actually €3,267 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-03T06:31:10.402Z",
+          "kind": "veille",
+          "cityTo": {
+            "fr": "Séoul",
+            "en": "Seoul"
+          },
+          "cityFrom": {
+            "fr": "Nice",
+            "en": "Nice"
+          }
+        },
+        {
+          "from": "BRU",
+          "to": "BKK",
+          "src": null,
+          "raw": "prix en direct 2230 € vs 1880 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 1 880 €, en réalité 2 230 € à l’écran de paiement",
+            "en": "Advertised €1,880, actually €2,230 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-03T06:01:19.066Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Bangkok",
+            "en": "Bangkok"
+          },
+          "cityFrom": {
+            "fr": "Bruxelles",
+            "en": "Brussels"
+          }
+        },
+        {
+          "from": "PAR",
+          "to": "DPS",
+          "src": null,
+          "raw": "prix en direct 3019 € vs 2126 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 2 126 €, en réalité 3 019 € à l’écran de paiement",
+            "en": "Advertised €2,126, actually €3,019 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-03T03:31:17.677Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Bali",
+            "en": "Bali"
+          },
+          "cityFrom": {
+            "fr": "Paris",
+            "en": "Paris"
+          }
+        },
+        {
+          "from": "PAR",
+          "to": "KUL",
+          "src": null,
+          "raw": "cabine mixte (un tronçon hors Business)",
+          "reason": {
+            "fr": "Un tronçon hors Business",
+            "en": "One leg not in Business",
+            "kind": "cabine"
+          },
+          "at": "2026-12-03T03:31:17.677Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Kuala Lumpur",
+            "en": "Kuala Lumpur"
+          },
+          "cityFrom": {
+            "fr": "Paris",
+            "en": "Paris"
+          }
+        }
+      ],
+      "total": 40,
+      "photo": "https://www.aeryndo.co/api/photo?portrait=1&city=SEL",
+      "cityCode": "SEL",
+      "city": {
+        "fr": "Séoul",
+        "en": "Seoul"
+      },
+      "kicker": {
+        "fr": "Refusés cette semaine",
+        "en": "Refused this week"
+      },
+      "slot": "refuses",
+      "market": "fr",
+      "date": "2026-12-03",
+      "contentId": "refuses-2026-12-03",
+      "at": "2026-12-03T11:32:19.536Z",
+      "igId": "18069859937516091",
+      "permalink": "https://www.instagram.com/p/DgfB0g9oGRd/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1434827046378856_122118175353537253",
+        "url": "https://www.facebook.com/1434827046378856_122118175353537253"
+      },
+      "facebookError": null,
+      "dir": "posts/20261203-fr-refuses"
     }
   ],
   "runs": [
