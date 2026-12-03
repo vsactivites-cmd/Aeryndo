@@ -2067,6 +2067,13 @@
       "slot": "refuses",
       "dry": false,
       "error": "Instagram 403 (#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review. (code 200)"
+    },
+    {
+      "at": "2026-12-03T13:32:14.257Z",
+      "market": "fr",
+      "slot": "story-refuses",
+      "dry": false,
+      "error": "fetch failed"
     }
   ],
   "drafts": [
