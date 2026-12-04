@@ -2051,6 +2051,62 @@
       },
       "facebookError": null,
       "dir": "posts/20261204-fr-deal"
+    },
+    {
+      "kind": "deal",
+      "id": "deal-PAR-SHA-1808",
+      "live": true,
+      "from": "PAR",
+      "to": "SHA",
+      "city": {
+        "fr": "Shanghaï",
+        "en": "Shanghai"
+      },
+      "cityCode": "SHA",
+      "price": 1808,
+      "was": null,
+      "discount": null,
+      "carrier": "Gulf Air",
+      "aircraft": "A321neo · 787",
+      "stops": {
+        "fr": "1 escale",
+        "en": "1 stop"
+      },
+      "seat": {
+        "fr": "Lit à plat sur BAH → PVG (787) ; siège classique sur le tronçon court",
+        "en": "Flat bed on the long-haul leg (BAH → PVG), standard seat on the short hop"
+      },
+      "seatKind": "partial",
+      "dep": "2027-01-15",
+      "ret": "2027-01-22",
+      "verifiedAt": "2026-12-04T10:31:03.387Z",
+      "link": "https://www.aviasales.fr/search/PAR1501SHA2201c1?marker=745122.site-deal&currency=eur&locale=fr",
+      "photo": "https://www.aeryndo.co/api/photo?city=SHA&portrait=1",
+      "kicker": {
+        "fr": "Deal vérifié · 4 déc.",
+        "en": "Verified deal · 4 Dec"
+      },
+      "source": null,
+      "savings": null,
+      "deadline": null,
+      "flightMinutes": 900,
+      "slot": "story-deal",
+      "market": "fr",
+      "date": "2026-12-04",
+      "contentId": "deal-PAR-SHA-1808",
+      "at": "2026-12-04T13:31:41.102Z",
+      "igId": "18198546445401537",
+      "permalink": "https://www.instagram.com/stories/aeryndo.co/4044744068294613305",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1899494884824228",
+        "url": "https://www.facebook.com/1434827046378856"
+      },
+      "facebookError": null,
+      "dir": "posts/20261204-fr-story-deal"
     }
   ],
   "runs": [
