@@ -2107,6 +2107,24 @@
       },
       "facebookError": null,
       "dir": "posts/20261204-fr-story-deal"
+    },
+    {
+      "kind": "email",
+      "slot": "digest",
+      "market": "fr",
+      "date": "2026-12-04",
+      "contentId": "digest-2026-12-04",
+      "at": "2026-12-04T15:32:06.348Z",
+      "dry": false,
+      "stats": {
+        "ok": true,
+        "at": "2026-12-04T15:32:05.749Z",
+        "recipients": 2,
+        "deals": 12,
+        "sent": 2,
+        "failed": 0,
+        "dry": false
+      }
     }
   ],
   "runs": [
