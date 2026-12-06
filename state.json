@@ -2125,6 +2125,66 @@
         "failed": 0,
         "dry": false
       }
+    },
+    {
+      "kind": "deal",
+      "id": "deal-MIL-CAN-1862",
+      "live": true,
+      "from": "MIL",
+      "to": "CAN",
+      "city": {
+        "fr": "Canton",
+        "en": "Guangzhou"
+      },
+      "cityCode": "CAN",
+      "price": 1862,
+      "was": null,
+      "discount": null,
+      "carrier": "ITA Airways",
+      "aircraft": "223 · 777",
+      "stops": {
+        "fr": "1 escale",
+        "en": "1 stop"
+      },
+      "seat": {
+        "fr": "Lit à plat sur CDG → CAN (777) ; siège classique sur le tronçon court",
+        "en": "Flat bed on the long-haul leg (CDG → CAN), standard seat on the short hop"
+      },
+      "seatKind": "partial",
+      "dep": "2026-12-29",
+      "ret": "2027-01-13",
+      "verifiedAt": "2026-12-06T08:31:02.072Z",
+      "link": "https://www.aviasales.fr/search/MIL2912CAN1301c1?marker=745122.site-deal&currency=eur&locale=fr",
+      "photo": "https://www.aeryndo.co/api/photo?city=CAN&portrait=1",
+      "kicker": {
+        "fr": "Deal vérifié · 6 déc.",
+        "en": "Verified deal · 6 Dec"
+      },
+      "source": null,
+      "savings": null,
+      "deadline": null,
+      "flightMinutes": 800,
+      "slot": "reel",
+      "market": "fr",
+      "date": "2026-12-06",
+      "contentId": "deal-MIL-CAN-1862",
+      "at": "2026-12-06T09:18:40.980Z",
+      "igId": "17959814937339413",
+      "permalink": "https://www.instagram.com/reel/Dgmg6nhPs6-/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": {
+        "id": "original",
+        "title": "Aeryndo — Business au prix juste",
+        "artist": "Aeryndo"
+      },
+      "audioError": null,
+      "facebook": {
+        "id": "1788561838914432",
+        "url": "https://www.facebook.com/1434827046378856/videos/1788561838914432"
+      },
+      "facebookError": null,
+      "dir": "posts/20261206-fr-reel"
     }
   ],
   "runs": [
