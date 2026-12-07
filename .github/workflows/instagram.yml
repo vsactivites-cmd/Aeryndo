@@ -1,6 +1,6 @@
 name: Robot Instagram
 
-# Déclenché à l'heure exacte par cron-job.org → https://www.aeryndo.co/api/igtrigger?slot=… (créneau forcé).
+# Déclenché à l'heure exacte par cron-job.org → https://aeryndo.co/api/igtrigger?slot=… (créneau forcé).
 # Le cron GitHub ci-dessous n'est qu'un filet de sécurité : GitHub l'exécute quand il veut (4 à 7 fois par
 # jour constaté), le script regarde alors l'heure LOCALE de chaque marché (content/markets.json) et ne fait
 # quelque chose que dans une fenêtre de publication. Jamais deux fois le même créneau le même jour.

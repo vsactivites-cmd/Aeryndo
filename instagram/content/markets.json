@@ -19,7 +19,7 @@
         { "type": "original_sound", "title": "Too Sweet (Short Cover)", "username": "themacaronsproject" }
       ]
     },
-    "site": "https://www.aeryndo.co",
+    "site": "https://aeryndo.co",
     "slots": [
       { "id": "piege", "kind": "carousel", "day": 2, "hour": 18, "minute": 30 },
       { "id": "refuses", "kind": "carousel", "day": 4, "hour": 12, "minute": 30 },

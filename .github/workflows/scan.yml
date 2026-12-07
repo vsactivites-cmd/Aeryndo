@@ -1,10 +1,10 @@
 # Balayage continu Aeryndo : appelle le robot toutes les 30 minutes.
 # NB (13 oct. 2026) : le planificateur GitHub n'honore pas cette fréquence (4 à 7 passages par jour constatés).
-# Le déclenchement fiable vient de cron-job.org, qui appelle https://www.aeryndo.co/api/scan directement
+# Le déclenchement fiable vient de cron-job.org, qui appelle https://aeryndo.co/api/scan directement
 # toutes les 30 minutes ; ce workflow reste en filet de sécurité.
 # Gratuit sur un dépôt public. Secret à créer dans GitHub → Settings → Secrets → Actions :
 #   CRON_SECRET = la même valeur que la variable CRON_SECRET de Vercel.
-# NB : l'adresse doit être www.aeryndo.co (aeryndo.co renvoie une redirection 308,
+# NB : l'adresse doit être aeryndo.co SANS www (depuis le 1er déc. 2026, www renvoie une redirection 308 vers aeryndo.co,
 # que curl ne suit pas sans -L : le robot n'était jamais appelé). On garde -L par sécurité
 # et on échoue si la réponse n'est pas un succès HTTP (pour voir une croix rouge, pas une
 # coche verte trompeuse).
@@ -22,4 +22,4 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          curl -sS -L --fail-with-body --max-time 120 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "https://www.aeryndo.co/api/scan" | head -c 2000
+          curl -sS -L --fail-with-body --max-time 120 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "https://aeryndo.co/api/scan" | head -c 2000
