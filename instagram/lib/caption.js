@@ -49,7 +49,13 @@ function feeling(c, L) {
 }
 
 function dealCaption(c) {
-  const left = daysLeft(c.deadline), dur = hours(c.flightMinutes);
+  const left = daysLeft(c.deadline), dur = hours(c.flightMinutes), tot = hours(c.totalMinutes);
+  // v11.1 — la durée porte à porte remplace le temps de vol quand on la connaît ; les escales longues ou de nuit sont dites
+  const durFr = tot ? ` · ${tot} porte à porte à l’aller` : dur ? ` · ${dur} de vol` : "";
+  const durEn = tot ? ` · ${tot} door to door outbound` : dur ? ` · ${dur} flying` : "";
+  const lays = Array.isArray(c.layovers) ? c.layovers : [];
+  const layFr = lays.length ? " À l’aller : " + lays.map(l => `escale${l.overnight ? " de nuit" : ""} de ${l.h} h à ${l.city.fr}`).join(", ") + "." : "";
+  const layEn = lays.length ? " Outbound: " + lays.map(l => `${l.h} h ${l.overnight ? "overnight " : ""}layover in ${l.city.en}`).join(", ") + "." : "";
   const figureFr = `${c.city.fr} en Business : ${fmtEUR(c.price)} l’aller-retour` + (c.was ? `, quand cette route se paie d’ordinaire ${fmtEUR(c.was)}` : "") + "." + (c.savings ? ` Vous gardez ${fmtEUR(c.savings)}.` : "");
   const figureEn = `${c.city.en} in Business: ${fmtEURen(c.price)} round trip` + (c.was ? `, on a route that usually costs ${fmtEURen(c.was)}` : "") + "." + (c.savings ? ` You keep ${fmtEURen(c.savings)}.` : "");
   const fr = c.live
@@ -58,7 +64,7 @@ function dealCaption(c) {
 ${figureFr}
 
 La preuve : prix total par adulte, taxes comprises, vu à l’écran de paiement et vérifié sur Google Flights le ${dot(fmtDay(c.verifiedAt.slice(0, 10), "fr"))}
-${c.carrier}${c.aircraft ? " · " + c.aircraft : ""} · ${c.stops.fr}${dur ? " · " + dur + " de vol" : ""}. ${dot(c.seat.fr)}
+${c.carrier}${c.aircraft ? " · " + c.aircraft : ""} · ${c.stops.fr}${durFr}. ${dot(c.seat.fr)}${layFr}
 Dates : ${fmtDay(c.dep, "fr")} → ${dot(fmtDay(c.ret, "fr"))}${left != null ? (left <= 1 ? " Dernier jour pour réserver à ce tarif." : ` Il reste ${left} jours pour réserver à ce tarif.`) : " Ce tarif peut disparaître dans la journée."}
 
 Le lien de réservation est en bio — et les prochains deals vous arrivent avant tout le monde.`
@@ -71,7 +77,7 @@ Ce tarif a disparu${c.livedDays ? ` au bout de ${c.livedDays} jour${c.livedDays 
   const en = c.live
     ? `${feeling(c, "en")}
 ${figureEn}
-The proof: total price per adult, taxes included, seen at checkout and verified on Google Flights on ${dot(fmtDay(c.verifiedAt.slice(0, 10), "en"))} ${c.carrier}${c.aircraft ? " · " + c.aircraft : ""} · ${c.stops.en}${dur ? " · " + dur + " flying" : ""}. ${dot(c.seat.en)} ${fmtDay(c.dep, "en")} → ${dot(fmtDay(c.ret, "en"))}${left != null ? (left <= 1 ? " Last day to book at this fare." : ` ${left} days left to book at this fare.`) : " This fare can vanish within the day."} Booking link in bio — and the next deals reach you first.`
+The proof: total price per adult, taxes included, seen at checkout and verified on Google Flights on ${dot(fmtDay(c.verifiedAt.slice(0, 10), "en"))} ${c.carrier}${c.aircraft ? " · " + c.aircraft : ""} · ${c.stops.en}${durEn}. ${dot(c.seat.en)}${layEn} ${fmtDay(c.dep, "en")} → ${dot(fmtDay(c.ret, "en"))}${left != null ? (left <= 1 ? " Last day to book at this fare." : ` ${left} days left to book at this fare.`) : " This fare can vanish within the day."} Booking link in bio — and the next deals reach you first.`
     : `${c.city.en} in Business for ${fmtEURen(c.price)} round trip${c.was ? `, instead of the usual ${fmtEURen(c.was)}` : ""}. Found on ${dot(fmtDate(c.foundAt, "en"))}${c.savings ? ` Those who saw it in time kept ${fmtEURen(c.savings)}.` : ""}
 ${c.carrier}${c.aircraft ? " · " + c.aircraft : ""} · ${c.stops.en}. ${dot(c.seat.en)} Total price per adult seen at checkout${c.discount ? `, ${c.discount}% below the route’s usual fare` : ""}. Gone now${c.livedDays ? ` after ${c.livedDays} day${c.livedDays > 1 ? "s" : ""}` : ""} — the next one reaches you first, link in bio.`;
   return assemble(fr, en, tags(c));

@@ -66,7 +66,10 @@ async function fromLiveDeal(d, site) {
     // v10-com : le chiffre (ce que la lectrice garde) et l'urgence (date limite annoncée par la source)
     savings: d.savings && d.savings > 0 ? Math.round(d.savings) : null,
     deadline: d.deadline && d.deadline >= new Date().toISOString().slice(0, 10) ? d.deadline : null,
-    flightMinutes: d.flightMinutes || null
+    flightMinutes: d.flightMinutes || null,
+    // v11.1 : durée porte à porte de l'aller et escales longues (≥ 3 h) ou de nuit, dites dans la légende comme sur le site
+    totalMinutes: d.totalMinutes || null,
+    layovers: (d.layovers || []).filter(l => l && (l.overnight || l.minutes >= 180)).map(l => ({ h: Math.max(1, Math.round(l.minutes / 60)), overnight: !!l.overnight, city: { fr: (l.city && l.city.fr) || l.at || "?", en: (l.city && l.city.en) || l.at || "?" } }))
   };
 }
 // Un deal du palmarès → même forme, formulé au passé

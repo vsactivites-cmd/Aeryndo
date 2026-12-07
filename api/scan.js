@@ -400,6 +400,9 @@ function judge(c, r) {
       aircraft: [...new Set(r.segments.map(s => s.aircraft).filter(Boolean))],
       stops: r.stops, seat, seats: r.seats,
       flightMinutes: r.segments.reduce((t, s) => t + C.isoMinutes(s.duration), 0) || null, // temps de vol à l'aller (hors escales)
+      // v11.1 — durée porte à porte de l'aller et escales (ville, durée, de nuit), dites avant le clic
+      totalMinutes: r.totalMinutes || null,
+      layovers: Array.isArray(r.layovers) && r.layovers.length ? r.layovers : null,
       perKm: perKm !== null ? Math.round(perKm * 1000) / 1000 : null,
       discount: discount !== null ? Math.round(discount * 100) : null,
       link: D.aviasalesLink({ from: c.from, to: c.to, dep: c.dep, ret: c.ret, pax: 1, sub: D.SUB.deal })

@@ -49,11 +49,16 @@ async function dealMessage(deal) {
   const savings = deal.median && deal.median > deal.price ? Math.round(deal.median - deal.price) : null;
   const seat = deal.seat && deal.seat.detail ? deal.seat.detail : (deal.seat && deal.seat.kind === "flat" ? "lit à plat" : null);
   const link = D.aviasalesLink({ from: deal.from, to: deal.to, dep: deal.dep, ret: deal.ret, pax: 1, sub: "tg-deal" });
-  const t = hours(deal.flightMinutes);
+  const t = hours(deal.flightMinutes), tot = hours(deal.totalMinutes);
+  // v11.1 — escale longue (≥ 3 h) ou de nuit dite avant le clic, comme sur le site
+  const lays = (deal.layovers || []).filter(l => l && (l.overnight || l.minutes >= 180));
+  const layNames = await Promise.all(lays.map(async l => { const n = l.at ? await names(l.at) : null; return n && n.fr && n.fr !== l.at ? n.fr : (l.name || l.at || "?"); }));
+  const layTxt = lays.length ? lays.map((l, i) => `escale${l.overnight ? " de nuit" : ""} de ${hours(Math.round(l.minutes / 60) * 60 || l.minutes)} à ${esc(layNames[i])}`).join(", ") : "";
   const lines = [
     `✈️ <b>${esc(fromName)} → ${esc(toName)}</b> · Business`,
     `<b>${eur(deal.price)}</b> aller-retour par adulte, taxes comprises` + (savings ? ` · tarif habituel de la route ~${eur(deal.median)} — <b>vous gardez ${eur(savings)}</b>` : ""),
-    `${esc(deal.carrierName || deal.carrier || "")}` + (deal.stops === 0 ? " · direct" : deal.stops ? ` · ${deal.stops} escale${deal.stops > 1 ? "s" : ""}` : "") + (t ? ` · ${t} de vol à l'aller` : ""),
+    `${esc(deal.carrierName || deal.carrier || "")}` + (deal.stops === 0 ? " · direct" : deal.stops ? ` · ${deal.stops} escale${deal.stops > 1 ? "s" : ""}` : "") + (tot ? ` · ${tot} porte à porte à l'aller` : t ? ` · ${t} de vol à l'aller` : ""),
+    layTxt ? `⏳ À l'aller : ${layTxt}` : null,
     seat ? `💺 ${esc(seat)}` : null,
     `📅 ${dateFr(deal.dep)} → ${dateFr(deal.ret)}`,
     `✅ Vu à l'écran de paiement il y a quelques minutes. Les tarifs de ce niveau partent en général sous 48 h.`,

@@ -17,6 +17,11 @@ const P = require("./_palmares.js");
 
 const MAX_AGE_HOURS = 36;   // aligné sur DEAL_TTL_HOURS du robot : le site affiche « vérifié le … » en toute honnêteté
 
+// « Chongqing Jiangbei International Airport » → « Chongqing Jiangbei » (repli quand l'annuaire ne connaît pas l'aéroport)
+function cleanAirport(name) {
+  return String(name || "").replace(/\b(International|Intl\.?|Airport|Aéroport|Aeroporto|Aeropuerto|Flughafen)\b/gi, "").replace(/\s{2,}/g, " ").trim();
+}
+
 module.exports = async (req, res) => {
   const q = req.query || {};
   const today = D.todayISO();
@@ -33,6 +38,10 @@ module.exports = async (req, res) => {
     savings: d.median && d.median > d.price ? Math.round(d.median - d.price) : null,
     deadline: d.source && d.source.deadline ? d.source.deadline : null,
     flightMinutes: d.flightMinutes || null,
+    // v11.1 : durée porte à porte de l'aller et escales (ville FR/EN, durée, de nuit) — absentes sur les deals
+    // vérifiés avant la v11.1, jusqu'à leur prochain contrôle ; le site se contente alors du temps de vol.
+    totalMinutes: d.totalMinutes || null,
+    layovers: Array.isArray(d.layovers) && d.layovers.length ? d.layovers.map(l => ({ at: l.at || null, name: l.name || null, minutes: l.minutes || 0, overnight: !!l.overnight })) : null,
     source: d.source ? { name: d.source.name, announced: d.source.announced } : null,
     carrier: d.carrier, carrierName: d.carrierName, carriers: d.carriers, aircraft: d.aircraft, stops: d.stops,
     seat: d.seat, seats: d.seats, reasons: d.reasons,
@@ -44,6 +53,13 @@ module.exports = async (req, res) => {
   if (q.history !== "0") {
     await Promise.all(deals.map(async d => { d.history = (await S.get("deals:history:" + d.id).catch(() => null)) || []; }));
   }
+  // v11.1 : nom de la ville d'escale (table interne, sinon annuaire Travelpayouts mémorisé 180 j) ; à défaut, le code.
+  await Promise.all(deals.map(async d => {
+    for (const l of d.layovers || []) {
+      const city = l.at ? await P.cityNames(l.at).catch(() => null) : null;
+      l.city = city && city.fr && city.fr !== l.at ? city : (l.name ? { fr: cleanAirport(l.name), en: cleanAirport(l.name) } : { fr: l.at, en: l.at });
+    }
+  }));
 
   D.sendJson(res, 200, {
     ok: true,

@@ -102,6 +102,14 @@ function parseOffer(x) {
     cabin: f.travel_class || null
   }));
   const carriers = [...new Set(segments.map(s => s.carrier).filter(Boolean))];
+  // v11.1 — les escales telles que Google les décrit (aéroport, durée, « de nuit ») et la durée porte à porte
+  // de l'aller : le visiteur doit savoir AVANT de cliquer qu'il passera 12 h de nuit à Chongqing.
+  const layovers = (Array.isArray(x.layovers) ? x.layovers : []).map(l => ({
+    at: l && l.id ? String(l.id).toUpperCase() : null,
+    name: l && l.name ? String(l.name) : null,
+    minutes: Number(l && l.duration) || 0,
+    overnight: Boolean(l && l.overnight)
+  })).filter(l => l.at || l.name);
   // Google ne détaille que l'aller ici ; le prix est celui de l'aller-retour complet.
   return {
     price: Math.round(x.price),
@@ -110,7 +118,9 @@ function parseOffer(x) {
     segments,
     stops: Math.max(0, segments.length - 1),
     allBusiness: segments.every(s => !s.cabin || /business|first|affaires|premi[eè]re/i.test(s.cabin)),
-    seats: null
+    seats: null,
+    totalMinutes: Number(x.total_duration) > 0 ? Math.round(Number(x.total_duration)) : null, // aller, escales comprises
+    layovers
   };
 }
 
