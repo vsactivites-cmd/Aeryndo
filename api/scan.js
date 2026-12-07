@@ -121,6 +121,11 @@ module.exports = async (req, res) => {
     const newKey = "verify:new:" + day;
     let usedNew = Number(await S.get(newKey)) || 0;
 
+    // Telegram : premier passage après l'activation du bot → un message de bienvenue, une seule fois (clé tg:hello)
+    if (TG.ENABLED && !(await S.get("tg:hello"))) {
+      const t = await TG.send({ text: "✈️ <b>Aeryndo est en ligne ici.</b>\nÀ partir de maintenant, chaque tarif Business vérifié à l\u2019écran de paiement arrive dans ce canal à la minute où le robot le valide — départs Paris, Nice, Lyon, Marseille, Genève, Bruxelles, Milan. Et quand un tarif part, on vous le dit.\nTous les deals vérifiés : https://aeryndo.co" });
+      if (t.ok) await S.set("tg:hello", nowISO(), 365 * 24 * 3600); else log.errors.push("telegram: " + (t.error || t.skipped));
+    }
     let deals = (await S.get("deals:list")) || [];
     const today = D.todayISO();
     const soon = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
