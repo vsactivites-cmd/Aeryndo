@@ -44,10 +44,20 @@ module.exports = async (req, res) => {
   const slot = String(q.slot || "").trim();
   if (!SLOTS.has(slot)) return D.sendJson(res, 400, { ok: false, error: "slot inconnu", slots: [...SLOTS] });
   const market = String(q.market || "fr").replace(/[^a-z0-9_-]/gi, "").slice(0, 12) || "fr";
-  const w = slot === "auto" ? { due: true, label: "auto" } : window(market, slot);
+  const w = q.probe === "1" ? { due: true, label: "probe" } : slot === "auto" ? { due: true, label: "auto" } : window(market, slot);
   if (!w.due && q.force !== "1") return D.sendJson(res, 200, { ok: true, launched: false, slot, market, at: new Date().toISOString(), note: "hors fenêtre (" + w.label + ") : rien lancé — un test depuis cron-job.org est sans effet ; ajouter &force=1 pour forcer" });
   const token = (process.env.GITHUB_TOKEN || "").trim();
   if (!token) return D.sendJson(res, 500, { ok: false, error: "GITHUB_TOKEN manquant dans Vercel" });
+  // &probe=1 (7 déc. 2026) : vérifie que le jeton GitHub est accepté, SANS rien lancer (après un renouvellement du jeton).
+  if (q.probe === "1") {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/instagram.yml`, {
+        headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "AeryndoBot/1.0" }
+      });
+      const j = await r.json().catch(() => ({}));
+      return D.sendJson(res, r.ok ? 200 : 502, { ok: r.ok, probe: true, github: r.ok ? "ok — jeton accepté, workflow « " + (j.name || "instagram") + " » visible, état " + (j.state || "?") : "refusé : HTTP " + r.status + " " + (j.message || ""), launched: false });
+    } catch (e) { return D.sendJson(res, 500, { ok: false, probe: true, error: String(e && e.message || e) }); }
+  }
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/instagram.yml/dispatches`, {
       method: "POST",
