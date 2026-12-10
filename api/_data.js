@@ -10,6 +10,11 @@ const MARKER = "745122";
 const SUB = { radar: "radar", search: "site-search", deal: "site-deal", deck: "site-deck", mail: "radar-mail" };
 
 const PARTNER_HOST = "aviasales.fr";
+// v11.2 (8 déc. 2026) — les boutons « Réserver » ouvrent la vitrine Aeryndo (marque blanche Travelpayouts, en français,
+// aux couleurs du site, sur notre domaine) et non plus aviasales.com en anglais. Format relevé sur la vitrine :
+//   https://vols.aeryndo.co/?flightSearch=PAR1401BKK2801c1   (même grammaire de recherche qu'Aviasales ; c = Business)
+// Le marker (avec son sous-identifiant par canal) est conservé pour les statistiques Travelpayouts.
+const WL_HOST = "vols.aeryndo.co";
 const CURRENCY = "eur";
 // Marché des données Travelpayouts. Sans ce paramètre l'API sert le marché russe
 // (défaut « ru ») : prix vus sur aviasales.ru, en roubles, chez des agences qui ne
@@ -97,7 +102,7 @@ function aviasalesLink({ from, to, dep, ret, pax, sub }) {
   const adults = Math.min(9, Math.max(1, parseInt(pax, 10) || 1));
   const path = from + ddmm(dep) + to + (ret ? ddmm(ret) : "") + "c" + adults;
   const marker = MARKER + (sub ? "." + sub : "");
-  return `https://www.${PARTNER_HOST}/search/${path}?marker=${marker}&currency=${CURRENCY}&locale=fr`;
+  return `https://${WL_HOST}/?flightSearch=${path}&marker=${marker}`;
 }
 
 // ---------- appel Travelpayouts Data API ----------
@@ -339,7 +344,7 @@ function sendJson(res, status, body, cacheSeconds) {
 }
 
 module.exports = {
-  MARKER, SUB, PARTNER_HOST, CURRENCY, MARKET, ROUTES, THRESHOLD, MIN_SAMPLES,
+  MARKER, SUB, PARTNER_HOST, WL_HOST, CURRENCY, MARKET, ROUTES, THRESHOLD, MIN_SAMPLES,
   todayISO, ddmm, isISODate, isMonth, isIATA, median, cityCode,
   aviasalesLink, tpFetch, normalizeOffer, mergeOffers, fetchLatest, fetchMonthMatrix, fetchAnywhere, sendJson,
   AIRLINES, airlinesFor

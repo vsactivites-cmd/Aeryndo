@@ -663,7 +663,7 @@ footer{padding:54px 0 36px;color:var(--stone)}
 
 <script>
 
-const CONFIG={MARKER:"745122",PARTNER_HOST:"aviasales.fr",CURRENCY:"eur"};
+const CONFIG={MARKER:"745122",PARTNER_HOST:"aviasales.fr",WL_HOST:"vols.aeryndo.co",CURRENCY:"eur"}; /* v11.2 : WL_HOST = vitrine Aeryndo (marque blanche Travelpayouts), cible de tous les liens de réservation */
 const DEAL_PHOTOS=["https://images.unsplash.com/photo-1718948740023-ebb6e6f9cf6e?w=1200&q=70&auto=format&fit=crop","https://images.unsplash.com/photo-1694029369139-87a047b7bc51?w=1200&q=70&auto=format&fit=crop","https://images.unsplash.com/photo-1661954864180-e61dea14208a?w=1200&q=70&auto=format&fit=crop","https://images.unsplash.com/photo-1694029368049-f6ad00c7f366?w=1200&q=70&auto=format&fit=crop","https://images.unsplash.com/photo-1706921296564-51662c392a15?w=1200&q=70&auto=format&fit=crop","https://images.unsplash.com/photo-1706921271123-c3bef3d8a8c1?w=1200&q=70&auto=format&fit=crop"];
 const AP=[
 ["PAR","Paris, tous aéroports","France"],["WAS","Washington, tous aéroports","États-Unis"],["CHI","Chicago, tous aéroports","États-Unis"],["YTO","Toronto, tous aéroports","Canada"],["SEZ","Mahé","Seychelles"],["DSS","Dakar","Sénégal"],["LON","Londres, tous aéroports","Royaume-Uni"],["NYC","New York, tous aéroports","États-Unis"],["TYO","Tokyo, tous aéroports","Japon"],["MIL","Milan, tous aéroports","Italie"],["ROM","Rome, tous aéroports","Italie"],["SEL","Séoul, tous aéroports","Corée du Sud"],["SAO","São Paulo, tous aéroports","Brésil"],["RIO","Rio de Janeiro, tous aéroports","Brésil"],["BUE","Buenos Aires, tous aéroports","Argentine"],["STO","Stockholm, tous aéroports","Suède"],["OSA","Osaka, tous aéroports","Japon"],["SHA","Shanghai, tous aéroports","Chine"],["BJS","Pékin, tous aéroports","Chine"],
@@ -977,7 +977,7 @@ function bookDeal(i){
   if(d.url){window.open(d.url,"_blank","noopener");return;}
   var f=function(s){var p=s.split("-");return p[2]+p[1];};
   var path=d.from+f(d.dep)+d.to+(d.ret?f(d.ret):"")+"c1";
-  window.open("https://www.aviasales.fr/search/"+path+"?marker="+CONFIG.MARKER+".site-deal&currency=eur&locale=fr","_blank","noopener");
+  window.open("https://"+CONFIG.WL_HOST+"/?flightSearch="+path+"&marker="+CONFIG.MARKER+".site-deal","_blank","noopener");
 }
 function book(from,to){const dep=document.getElementById("dep").value,ret=document.getElementById("ret").value,pax=document.getElementById("pax").value||1;window.open(buildAffiliateLink(from,to,dep,ret,pax),"_blank","noopener");}
 
@@ -1029,7 +1029,7 @@ function nights(dep,ret){return Math.round((new Date(ret)-new Date(dep))/8640000
 function stopsLabel(c){if(c===null||c===undefined)return "";if(c===0)return t("direct");if(c===1)return t("stops1");return tf("stopsN",{n:c});}
 function cityOf(code,fallback){return (APM[code]&&APM[code][1])||fallback||code;}
 /* Lien Aviasales : ORIG DDMM DEST [DDMM] c<adultes> — "c" = Business. Marker + sous-identifiant de source. */
-function affLink(from,to,dep,ret,pax,sub){const dm=s=>{const p=String(s||"").split("-");return p.length===3?p[2]+p[1]:"";};const path=from+dm(dep)+to+(ret?dm(ret):"")+"c"+(Math.min(9,Math.max(1,parseInt(pax,10)||1)));return `https://www.${CONFIG.PARTNER_HOST}/search/${path}?marker=${CONFIG.MARKER}.${sub||"site-deck"}&currency=${CONFIG.CURRENCY}&locale=fr`;}
+function affLink(from,to,dep,ret,pax,sub){const dm=s=>{const p=String(s||"").split("-");return p.length===3?p[2]+p[1]:"";};const path=from+dm(dep)+to+(ret?dm(ret):"")+"c"+(Math.min(9,Math.max(1,parseInt(pax,10)||1)));return `https://${CONFIG.WL_HOST}/?flightSearch=${path}&marker=${CONFIG.MARKER}.${sub||"site-deck"}`;}
 function airlineLinks(list,cls){return (list||[]).map(a=>`<a class="${cls||""}" href="${esc(a.url)}" target="_blank" rel="noopener${a.aff?" sponsored":""}">${esc(a.name)} \u2197${a.aff?`<small>${t("directAff")}</small>`:""}</a>`).join("");}
 
 /* ---------- Radar : bloc vivant de la première page ---------- */

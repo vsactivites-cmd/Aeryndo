@@ -45,7 +45,10 @@ module.exports = async (req, res) => {
     source: d.source ? { name: d.source.name, announced: d.source.announced } : null,
     carrier: d.carrier, carrierName: d.carrierName, carriers: d.carriers, aircraft: d.aircraft, stops: d.stops,
     seat: d.seat, seats: d.seats, reasons: d.reasons,
-    foundAt: d.foundAt, verifiedAt: d.verifiedAt, link: d.link, airlines: D.airlinesFor(d.from, d.to),
+    foundAt: d.foundAt, verifiedAt: d.verifiedAt,
+    // v11.2 : lien reconstruit à chaque lecture (vitrine vols.aeryndo.co), le lien mémorisé au contrôle n'est qu'un repli
+    link: D.aviasalesLink({ from: d.from, to: d.to, dep: d.dep, ret: d.ret, pax: 1, sub: D.SUB.deal }) || d.link,
+    airlines: D.airlinesFor(d.from, d.to),
     photo: "/api/photo?city=" + D.cityCode(d.to)
   }));
 
