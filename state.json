@@ -2565,6 +2565,73 @@
       },
       "facebookError": null,
       "dir": "posts/20261210-fr-story-refuses"
+    },
+    {
+      "kind": "deal",
+      "id": "deal-MIL-SHA-1780",
+      "live": true,
+      "from": "MIL",
+      "to": "SHA",
+      "city": {
+        "fr": "Shanghaï",
+        "en": "Shanghai"
+      },
+      "cityCode": "SHA",
+      "price": 1780,
+      "was": null,
+      "discount": null,
+      "carrier": "EgyptAir",
+      "aircraft": "737-800 · 787",
+      "stops": {
+        "fr": "1 escale",
+        "en": "1 stop"
+      },
+      "seat": {
+        "fr": "Lit à plat sur CAI → PVG (787) ; siège classique sur le tronçon court",
+        "en": "Flat bed on the long-haul leg (CAI → PVG), standard seat on the short hop"
+      },
+      "seatKind": "partial",
+      "dep": "2027-01-11",
+      "ret": "2027-01-17",
+      "verifiedAt": "2026-12-11T04:01:14.909Z",
+      "link": "https://vols.aeryndo.co/?flightSearch=MIL1101SHA1701c1&marker=745122.site-deal",
+      "photo": "https://aeryndo.co/api/photo?city=SHA&portrait=1",
+      "kicker": {
+        "fr": "Deal vérifié · 11 déc.",
+        "en": "Verified deal · 11 Dec"
+      },
+      "source": null,
+      "savings": null,
+      "deadline": null,
+      "flightMinutes": 855,
+      "totalMinutes": 1100,
+      "layovers": [
+        {
+          "h": 4,
+          "overnight": false,
+          "city": {
+            "fr": "Le Caire",
+            "en": "Cairo"
+          }
+        }
+      ],
+      "slot": "deal",
+      "market": "fr",
+      "date": "2026-12-11",
+      "contentId": "deal-MIL-SHA-1780",
+      "at": "2026-12-11T11:32:25.758Z",
+      "igId": "18230654485340810",
+      "permalink": "https://www.instagram.com/p/DgzoMeAlRsP/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1434827046378856_122120616393537253",
+        "url": "https://www.facebook.com/1434827046378856_122120616393537253"
+      },
+      "facebookError": null,
+      "dir": "posts/20261211-fr-deal"
     }
   ],
   "runs": [
