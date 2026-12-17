@@ -2901,6 +2901,145 @@
       },
       "facebookError": null,
       "dir": "posts/20261215-fr-piege"
+    },
+    {
+      "kind": "refuses",
+      "id": "refuses-2026-12-17",
+      "items": [
+        {
+          "from": "BRU",
+          "to": "SIN",
+          "src": null,
+          "raw": "prix en direct 3027 € vs 2051 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 2 051 €, en réalité 3 027 € à l’écran de paiement",
+            "en": "Advertised €2,051, actually €3,027 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-17T08:44:01.003Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Singapour",
+            "en": "Singapore"
+          },
+          "cityFrom": {
+            "fr": "Bruxelles",
+            "en": "Brussels"
+          }
+        },
+        {
+          "from": "PAR",
+          "to": "HKT",
+          "src": null,
+          "raw": "prix en direct 3023 € vs 1932 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 1 932 €, en réalité 3 023 € à l’écran de paiement",
+            "en": "Advertised €1,932, actually €3,023 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-17T08:01:32.466Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Phuket",
+            "en": "Phuket"
+          },
+          "cityFrom": {
+            "fr": "Paris",
+            "en": "Paris"
+          }
+        },
+        {
+          "from": "PAR",
+          "to": "DPS",
+          "src": null,
+          "raw": "prix en direct 3320 € vs 2664 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 2 664 €, en réalité 3 320 € à l’écran de paiement",
+            "en": "Advertised €2,664, actually €3,320 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-17T04:49:47.866Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Bali",
+            "en": "Bali"
+          },
+          "cityFrom": {
+            "fr": "Paris",
+            "en": "Paris"
+          }
+        },
+        {
+          "from": "MIL",
+          "to": "CEB",
+          "src": null,
+          "raw": "prix en direct 2637 € vs 2373 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 2 373 €, en réalité 2 637 € à l’écran de paiement",
+            "en": "Advertised €2,373, actually €2,637 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-17T04:31:06.257Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Cebu",
+            "en": "Cebu"
+          },
+          "cityFrom": {
+            "fr": "Milan",
+            "en": "Milan"
+          }
+        },
+        {
+          "from": "ROM",
+          "to": "DAC",
+          "src": "Travel-Dealz.de",
+          "raw": "prix en direct 2803 € vs 1235 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 1 235 €, en réalité 2 803 € à l’écran de paiement",
+            "en": "Advertised €1,235, actually €2,803 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-17T03:31:01.499Z",
+          "kind": "veille",
+          "cityTo": {
+            "fr": "Dacca",
+            "en": "Dhaka"
+          },
+          "cityFrom": {
+            "fr": "Rome",
+            "en": "Rome"
+          }
+        }
+      ],
+      "total": 40,
+      "photo": "https://aeryndo.co/api/photo?portrait=1&city=SIN",
+      "cityCode": "SIN",
+      "city": {
+        "fr": "Singapour",
+        "en": "Singapore"
+      },
+      "kicker": {
+        "fr": "Refusés cette semaine",
+        "en": "Refused this week"
+      },
+      "slot": "refuses",
+      "market": "fr",
+      "date": "2026-12-17",
+      "contentId": "refuses-2026-12-17",
+      "at": "2026-12-17T11:32:22.748Z",
+      "igId": "18031913048876325",
+      "permalink": "https://www.instagram.com/p/DhDE_rbEcFw/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1434827046378856_122123224671537253",
+        "url": "https://www.facebook.com/1434827046378856_122123224671537253"
+      },
+      "facebookError": null,
+      "dir": "posts/20261217-fr-refuses"
     }
   ],
   "runs": [
