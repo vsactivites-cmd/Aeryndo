@@ -3402,6 +3402,73 @@
       },
       "facebookError": null,
       "dir": "posts/20261220-fr-reel"
+    },
+    {
+      "kind": "deal",
+      "id": "deal-PAR-HKT-1948",
+      "live": true,
+      "from": "PAR",
+      "to": "HKT",
+      "city": {
+        "fr": "Phuket",
+        "en": "Phuket"
+      },
+      "cityCode": "HKT",
+      "price": 1948,
+      "was": 2065,
+      "discount": 6,
+      "carrier": "Air India",
+      "aircraft": "777 · A320neo",
+      "stops": {
+        "fr": "1 escale",
+        "en": "1 stop"
+      },
+      "seat": {
+        "fr": "Lit à plat sur CDG → DEL (777) ; siège classique sur le tronçon court",
+        "en": "Flat bed on the long-haul leg (CDG → DEL), standard seat on the short hop"
+      },
+      "seatKind": "partial",
+      "dep": "2027-03-02",
+      "ret": "2027-03-13",
+      "verifiedAt": "2026-12-20T00:01:19.203Z",
+      "link": "https://vols.aeryndo.co/?flightSearch=PAR0203HKT1303c1&marker=745122.site-deal",
+      "photo": "https://aeryndo.co/api/photo?city=HKT&portrait=1",
+      "kicker": {
+        "fr": "Deal vérifié · 20 déc.",
+        "en": "Verified deal · 20 Dec"
+      },
+      "source": null,
+      "savings": 117,
+      "deadline": null,
+      "flightMinutes": 830,
+      "totalMinutes": 1030,
+      "layovers": [
+        {
+          "h": 3,
+          "overnight": false,
+          "city": {
+            "fr": "New Delhi",
+            "en": "New Delhi"
+          }
+        }
+      ],
+      "slot": "story-reel",
+      "market": "fr",
+      "date": "2026-12-20",
+      "contentId": "deal-PAR-HKT-1948",
+      "at": "2026-12-20T11:31:58.886Z",
+      "igId": "18140754493633070",
+      "permalink": "https://www.instagram.com/stories/aeryndo.co/4056280217836791489",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "2504733993393117",
+        "url": "https://www.facebook.com/1434827046378856"
+      },
+      "facebookError": null,
+      "dir": "posts/20261220-fr-story-reel"
     }
   ],
   "runs": [
