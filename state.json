@@ -3851,6 +3851,64 @@
       },
       "facebookError": null,
       "dir": "posts/20261225-fr-deal"
+    },
+    {
+      "kind": "deal",
+      "id": "deal-MIL-BKK-1243",
+      "live": true,
+      "from": "MIL",
+      "to": "BKK",
+      "city": {
+        "fr": "Bangkok",
+        "en": "Bangkok"
+      },
+      "cityCode": "BKK",
+      "price": 1243,
+      "was": null,
+      "discount": null,
+      "carrier": "T5",
+      "aircraft": "737-800 · 777",
+      "stops": {
+        "fr": "1 escale",
+        "en": "1 stop"
+      },
+      "seat": {
+        "fr": "Lit à plat sur ASB → BKK (777) ; siège classique sur le tronçon court",
+        "en": "Flat bed on the long-haul leg (ASB → BKK), standard seat on the short hop"
+      },
+      "seatKind": "partial",
+      "dep": "2027-02-27",
+      "ret": "2027-03-13",
+      "verifiedAt": "2026-12-25T07:31:16.798Z",
+      "link": "https://vols.aeryndo.co/?flightSearch=MIL2702BKK1303c1&marker=745122.site-deal",
+      "photo": "https://aeryndo.co/api/photo?city=BKK&portrait=1",
+      "kicker": {
+        "fr": "Deal vérifié · 25 déc.",
+        "en": "Verified deal · 25 Dec"
+      },
+      "source": null,
+      "savings": null,
+      "deadline": null,
+      "flightMinutes": 735,
+      "totalMinutes": 905,
+      "layovers": [],
+      "slot": "story-deal",
+      "market": "fr",
+      "date": "2026-12-25",
+      "contentId": "deal-MIL-BKK-1243",
+      "at": "2026-12-25T13:32:27.492Z",
+      "igId": "18152723491600793",
+      "permalink": "https://www.instagram.com/stories/aeryndo.co/4059964580604979153",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1980682929565663",
+        "url": "https://www.facebook.com/1434827046378856"
+      },
+      "facebookError": null,
+      "dir": "posts/20261225-fr-story-deal"
     }
   ],
   "runs": [
