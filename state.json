@@ -4093,6 +4093,145 @@
       },
       "facebookError": null,
       "dir": "posts/20261229-fr-piege"
+    },
+    {
+      "kind": "refuses",
+      "id": "refuses-2026-12-31",
+      "items": [
+        {
+          "from": "BRU",
+          "to": "BVC",
+          "src": null,
+          "raw": "prix en direct 1008 € : hors charte",
+          "reason": {
+            "fr": "1 008 € à l’écran de paiement : au-dessus de notre plafond pour cette route",
+            "en": "€1,008 at checkout: above our ceiling for this route",
+            "kind": "plafond"
+          },
+          "at": "2026-12-31T09:01:22.888Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Boa Vista",
+            "en": "Boa Vista"
+          },
+          "cityFrom": {
+            "fr": "Bruxelles",
+            "en": "Brussels"
+          }
+        },
+        {
+          "from": "BRU",
+          "to": "CAN",
+          "src": null,
+          "raw": "prix en direct 2065 € : hors charte",
+          "reason": {
+            "fr": "2 065 € à l’écran de paiement : au-dessus de notre plafond pour cette route",
+            "en": "€2,065 at checkout: above our ceiling for this route",
+            "kind": "plafond"
+          },
+          "at": "2026-12-31T08:31:08.419Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Canton",
+            "en": "Guangzhou"
+          },
+          "cityFrom": {
+            "fr": "Bruxelles",
+            "en": "Brussels"
+          }
+        },
+        {
+          "from": "BRU",
+          "to": "BKK",
+          "src": null,
+          "raw": "prix en direct 2262 € vs 2030 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 2 030 €, en réalité 2 262 € à l’écran de paiement",
+            "en": "Advertised €2,030, actually €2,262 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-31T08:31:08.419Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Bangkok",
+            "en": "Bangkok"
+          },
+          "cityFrom": {
+            "fr": "Bruxelles",
+            "en": "Brussels"
+          }
+        },
+        {
+          "from": "MIL",
+          "to": "SGN",
+          "src": null,
+          "raw": "prix en direct 2840 € vs 1579 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 1 579 €, en réalité 2 840 € à l’écran de paiement",
+            "en": "Advertised €1,579, actually €2,840 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-31T06:31:13.614Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Hô Chi Minh-Ville",
+            "en": "Ho Chi Minh City"
+          },
+          "cityFrom": {
+            "fr": "Milan",
+            "en": "Milan"
+          }
+        },
+        {
+          "from": "MIL",
+          "to": "TYO",
+          "src": null,
+          "raw": "prix en direct 2806 € vs 1723 € annoncé (> +10 %)",
+          "reason": {
+            "fr": "Annoncé 1 723 €, en réalité 2 806 € à l’écran de paiement",
+            "en": "Advertised €1,723, actually €2,806 at checkout",
+            "kind": "prix"
+          },
+          "at": "2026-12-31T06:31:13.614Z",
+          "kind": "cache",
+          "cityTo": {
+            "fr": "Tokyo",
+            "en": "Tokyo"
+          },
+          "cityFrom": {
+            "fr": "Milan",
+            "en": "Milan"
+          }
+        }
+      ],
+      "total": 40,
+      "photo": "https://aeryndo.co/api/photo?portrait=1&city=BVC",
+      "cityCode": "BVC",
+      "city": {
+        "fr": "Boa Vista",
+        "en": "Boa Vista"
+      },
+      "kicker": {
+        "fr": "Refusés cette semaine",
+        "en": "Refused this week"
+      },
+      "slot": "refuses",
+      "market": "fr",
+      "date": "2026-12-31",
+      "contentId": "refuses-2026-12-31",
+      "at": "2026-12-31T11:32:39.120Z",
+      "igId": "18104052992460674",
+      "permalink": "https://www.instagram.com/p/DhnIHsxmyja/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1434827046378856_122127663249537253",
+        "url": "https://www.facebook.com/1434827046378856_122127663249537253"
+      },
+      "facebookError": null,
+      "dir": "posts/20261231-fr-refuses"
     }
   ],
   "runs": [
