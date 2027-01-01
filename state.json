@@ -4487,6 +4487,24 @@
       },
       "facebookError": null,
       "dir": "posts/20270101-fr-story-deal"
+    },
+    {
+      "kind": "email",
+      "slot": "digest",
+      "market": "fr",
+      "date": "2027-01-01",
+      "contentId": "digest-2027-01-01",
+      "at": "2027-01-01T15:31:45.564Z",
+      "dry": false,
+      "stats": {
+        "ok": true,
+        "at": "2027-01-01T15:31:44.987Z",
+        "recipients": 2,
+        "deals": 12,
+        "sent": 2,
+        "failed": 0,
+        "dry": false
+      }
     }
   ],
   "runs": [
