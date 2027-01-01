@@ -4371,6 +4371,64 @@
       },
       "facebookError": null,
       "dir": "posts/20261231-fr-story-refuses"
+    },
+    {
+      "kind": "deal",
+      "id": "deal-MIL-KUL-1250",
+      "live": true,
+      "from": "MIL",
+      "to": "KUL",
+      "city": {
+        "fr": "Kuala Lumpur",
+        "en": "Kuala Lumpur"
+      },
+      "cityCode": "KUL",
+      "price": 1250,
+      "was": null,
+      "discount": null,
+      "carrier": "T5",
+      "aircraft": "737-800 · 777",
+      "stops": {
+        "fr": "1 escale",
+        "en": "1 stop"
+      },
+      "seat": {
+        "fr": "Lit à plat sur ASB → KUL (777) ; siège classique sur le tronçon court",
+        "en": "Flat bed on the long-haul leg (ASB → KUL), standard seat on the short hop"
+      },
+      "seatKind": "partial",
+      "dep": "2027-01-13",
+      "ret": "2027-01-27",
+      "verifiedAt": "2027-01-01T00:31:18.190Z",
+      "link": "https://vols.aeryndo.co/?flightSearch=MIL1301KUL2701c1&marker=745122.site-deal",
+      "photo": "https://aeryndo.co/api/photo?city=KUL&portrait=1",
+      "kicker": {
+        "fr": "Deal vérifié · 1 janv.",
+        "en": "Verified deal · 1 Jan"
+      },
+      "source": null,
+      "savings": null,
+      "deadline": null,
+      "flightMinutes": 805,
+      "totalMinutes": 920,
+      "layovers": [],
+      "slot": "deal",
+      "market": "fr",
+      "date": "2027-01-01",
+      "contentId": "deal-MIL-KUL-1250",
+      "at": "2027-01-01T11:32:41.845Z",
+      "igId": "18045829553848387",
+      "permalink": "https://www.instagram.com/p/Dhps7AKFAm4/",
+      "dry": false,
+      "gate": "instagram",
+      "audio": null,
+      "audioError": null,
+      "facebook": {
+        "id": "1434827046378856_122127919371537253",
+        "url": "https://www.facebook.com/1434827046378856_122127919371537253"
+      },
+      "facebookError": null,
+      "dir": "posts/20270101-fr-deal"
     }
   ],
   "runs": [
